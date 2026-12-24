@@ -21,6 +21,8 @@ When the goal is “a portable UTC timestamp string with no dependencies,” thi
 
 ## Installation
 
+Development on `main` requires Python 3.11 or newer.
+
 ```bash
 python -m pip install --upgrade pip
 python -m pip install GenUTCStamp
@@ -78,10 +80,20 @@ All public functions return the exact same value format and are simple aliases f
 This package optionally provides a small CLI:
 
 ```bash
-utc-ts
-utc-ts -n 5
-utc-ts --n 5
+python -m GenUTCStamp
+python -m GenUTCStamp -n 5
+python -m genutcstamp --n 5
 ```
+
+## Releases
+
+GitHub Actions builds a wheel and source distribution and tests the installed packages.
+On `main`, Release Please collects conventional commits in a release PR.
+The release bot merges its tested version update. The tagged release workflow
+publishes the tested artifacts to PyPI using Trusted Publishing.
+
+Run **Actions → Test and release → Run workflow** with an empty release tag for a CI-only run.
+To retry publication, select `main` and enter the existing release tag.
 
 ## License
 
