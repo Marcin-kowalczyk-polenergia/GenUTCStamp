@@ -1,100 +1,81 @@
 # GenUTCStamp
 
-A tiny, dependency-free Python utility that returns a UTC timestamp string in the form:
-
-```
-YYYY-MM-DDTHH:MM:SSZ
-```
-
-This format is ISO 8601 compatible and commonly accepted as an RFC 3339-style timestamp (UTC “Zulu” suffix `Z`). The implementation uses only the Python standard library `time` module.
-
-## Why this package exists
-
-You often may need a stable UTC timestamp string for:
-
-- log lines and structured logs
-- environment-variable status markers
-- lightweight monitoring / alerting breadcrumbs
-- file naming or report identifiers
-
-When the goal is “a portable UTC timestamp string with no dependencies,” this package provides that.
+Write a UTC timestamp into a log line or status record with `utc_ts()`. It returns
+a string such as `2026-01-15T16:30:00Z`, using only the Python standard library.
+The trailing `Z` means UTC wherever the program runs.
 
 ## Installation
 
-Development on `main` requires Python 3.11 or newer.
-
-```bash
-python -m pip install --upgrade pip
+```sh
 python -m pip install GenUTCStamp
 ```
 
-## Quick usage
+With conda-forge, use `conda install -c conda-forge genutcstamp`.
 
-Note: Python imports are case-sensitive on Linux. `pip install GenUTCStamp` works regardless of casing, but `import GenUTCStamp` and `import genutcstamp` are different names. This project supports both.
+This version requires Python 3.11 or newer. For a script that still runs on
+Python 3.9 or 3.10, version 1.0.3 supports the same calls shown here.
 
-
-Canonical import (recommended):
+## Timestamp a log record
 
 ```python
 import GenUTCStamp as utc
 
-print(utc.utc_ts())
+event = {"at": utc.utc_ts(), "event": "import_finished"}
+print(event["at"], event["event"])
 ```
 
-Compatibility import (useful on Linux or if you prefer lowercase imports):
+For a run at 16:30 UTC on January 15, 2026, this prints the following line.
+
+```text
+2026-01-15T16:30:00Z import_finished
+```
+
+Timestamps have one-second resolution. Two records written within the same
+second can have the same timestamp. If the underlying clock or formatter
+raises an exception, the helper returns `1970-01-01T00:00:00Z`. The string
+alone cannot distinguish that fallback from a reading at the Unix epoch.
+
+## Read the timestamp back into Python
 
 ```python
-import genutcstamp as utc
+from datetime import datetime, timezone
+from genutcstamp import utc_ts
 
-print(utc.utc_ts())
+recorded_at = datetime.strptime(utc_ts(), "%Y-%m-%dT%H:%M:%SZ")
+recorded_at = recorded_at.replace(tzinfo=timezone.utc)
 ```
 
-## API surface (aliases)
+Both `import GenUTCStamp` and `import genutcstamp` work, including on
+case-sensitive filesystems. Existing scripts can keep any of these zero-argument
+names from either import.
 
-All public functions return the exact same value format and are simple aliases for convenience:
+- `utc_ts`, `GenerateUTCTimestampPortable`, `GenerateUTCTimestamp`, `GenerateTimestamp`
+- `gen_ts`, `GenTs`, `gen_utc`, `GenerUTC`, `GenUTC`
+- `GenUTCToString`, `gen_utc_str`, `UTCToString`, `utc_to_str_threadsafe`, `GenUTCStamp`
 
-- `GenerateUTCTimestampPortable()`
-- `utc_ts()`
-- `GenerateUTCTimestamp()`
-- `GenerateTimestamp()`
-- `gen_ts()`
-- `GenTs()`
-- `gen_utc()`
-- `GenerUTC()`
-- `GenUTC()`
-- `GenUTCToString()`
-- `gen_utc_str()`
-- `UTCToString()`
-- `utc_to_str_threadsafe()`
-- `GenUTCStamp()`
+## Print timestamps from a shell
 
-
-## Output guarantees
-
-- Always returns a **string**.
-- Normal path returns UTC time formatted as `YYYY-MM-DDTHH:MM:SSZ`.
-- On unexpected runtime failures, returns a defensive fallback string: `1970-01-01T00:00:00Z`.
-
-## Command line
-
-This package optionally provides a small CLI:
-
-```bash
+```sh
 python -m GenUTCStamp
-python -m GenUTCStamp -n 5
-python -m genutcstamp --n 5
+python -m GenUTCStamp --count 3
+python -m genutcstamp --n 3
 ```
 
-## Releases
+Each command writes one timestamp per line. The default count is one.
+`-n`, `--count` and the older `--n` accept a positive integer.
 
-GitHub Actions builds a wheel and source distribution and tests the installed packages.
-On `main`, Release Please collects conventional commits in a release PR.
-The release bot merges its tested version update. The tagged release workflow
-publishes the tested artifacts to PyPI using Trusted Publishing.
+## Project links
 
-Run **Actions → Test and release → Run workflow** with an empty release tag for a CI-only run.
-To retry publication, select `main` and enter the existing release tag.
+[PyPI](https://pypi.org/project/GenUTCStamp/) ·
+[Source](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp) ·
+[Issues](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp/issues) ·
+[Changelog](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp/blob/main/CHANGELOG.md) ·
+[MIT license](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp/blob/main/LICENSE)
 
-## License
+Report Python or CLI issues upstream. For conda recipe and build changes, see
+the [conda-forge feedstock](https://github.com/conda-forge/genutcstamp-feedstock).
 
-MIT
+For maintainers, Release Please collects changes on `main`. The release workflow
+tests installed distributions and publishes the tagged artifacts to PyPI with
+Trusted Publishing. In **Test and release → Run workflow**, leave the tag empty
+for a test run or select `main` and enter an existing release tag to retry publication.
