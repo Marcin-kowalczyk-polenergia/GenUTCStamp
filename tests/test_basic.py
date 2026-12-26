@@ -1,4 +1,6 @@
 import re
+import subprocess
+import sys
 import time
 import unittest
 
@@ -40,6 +42,13 @@ class TestUtcTimestampPortable(unittest.TestCase):
             out = fn()
             self.assertIsInstance(out, str)
             self.assertRegex(out, ISO_Z_RE)
+
+    def test_cli_help(self):
+        for module in ("GenUTCStamp", "genutcstamp"):
+            with self.subTest(module=module):
+                result = subprocess.run([sys.executable, "-m", module, "--help"],
+                                        check=True, capture_output=True, text=True)
+                self.assertIn("python -m GenUTCStamp", result.stdout)
 
     def test_lowercase_import_alias(self):
         import genutcstamp as utc2

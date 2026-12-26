@@ -12,8 +12,7 @@ python -m pip install GenUTCStamp
 
 With conda-forge, use `conda install -c conda-forge genutcstamp`.
 
-This version requires Python 3.11 or newer. For a script that still runs on
-Python 3.9 or 3.10, version 1.0.3 supports the same calls shown here.
+This package requires Python 3.11 or later.
 
 ## Timestamp a log record
 
@@ -61,6 +60,7 @@ python -m GenUTCStamp --count 3
 python -m genutcstamp --n 3
 ```
 
+Run `python -m GenUTCStamp --help` for the installed command's usage.
 Each command writes one timestamp per line. The default count is one.
 `-n`, `--count` and the older `--n` accept a positive integer.
 

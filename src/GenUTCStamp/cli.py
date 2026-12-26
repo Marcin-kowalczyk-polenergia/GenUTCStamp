@@ -2,9 +2,8 @@
 Command-line interface for GenUTCStamp.
 
 Examples:
-  utc-ts
-  utc-ts -n 5
-  utc-ts --n 5   # backward compatible with v1.0.0
+  python -m GenUTCStamp
+  python -m genutcstamp --n 5   # backward compatible with v1.0.0
   python -m GenUTCStamp -n 3
   python -m genutcstamp -n 3
 """
@@ -18,7 +17,7 @@ from . import utc_ts
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="utc-ts",
+        prog="python -m GenUTCStamp",
         description="Print UTC timestamps formatted as YYYY-MM-DDTHH:MM:SSZ.",
     )
     p.add_argument(
