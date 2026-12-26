@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp/compare/v1.0.4...v1.0.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **cli:** show the installed module launcher in help ([618d7f2](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp/commit/618d7f21afcc8fda891c847be99a4348b3b884796b221a3f879d9388e1abd690))
+
 ## [1.0.4](https://github.com/Marcin-kowalczyk-polenergia/GenUTCStamp/compare/v1.0.3...v1.0.4) (2026-12-25)
 
 
